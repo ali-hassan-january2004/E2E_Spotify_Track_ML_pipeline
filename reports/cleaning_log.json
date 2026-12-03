@@ -1,0 +1,18 @@
+{
+  "rows_start": 114000,
+  "exact_duplicates_removed": 450,
+  "duplicate_track_id_rows_preserved": 23809,
+  "missing_before": {
+    "artists": 1,
+    "album_name": 1,
+    "track_name": 1
+  },
+  "invalid_rows_removed": 158,
+  "rows_end": 113392,
+  "track_ids_with_conflicting_targets": 10,
+  "hit_threshold": 50,
+  "hit_rate": 0.25864258501481585,
+  "train_rows": 79465,
+  "val_rows": 16938,
+  "test_rows": 16989
+}

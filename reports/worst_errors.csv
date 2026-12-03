@@ -1,0 +1,11 @@
+track_name,artists,track_genre,popularity,y_true,proba
+El Ojo Blindado,Sumo,ska,50,1,0.011427816
+"Vande Mataram (From ""Code Name Tiranga"")",Shankar Mahadevan;Vipin Patwa;Kumaar,pop-film,43,0,0.98444355
+Ishara To Karo JI,Palak Muchhal,pop-film,21,0,0.9820097
+Pinju Pinju Mazhai,Yuvan Shankar Raja;Sid Sriram,pop-film,30,0,0.97893286
+Good Life (Remastered) - Club Mix,Inner City,detroit-techno,54,1,0.024488037
+Aluga-Se,Raul Seixas,mpb,50,1,0.025770804
+Ishq Samundar Remix,Sunidhi Chauhan;Anand Raj Anand;DJ Yogii,pop-film,33,0,0.9731467
+O Vento - Acústico,Jota Quest,mpb,51,1,0.027472721
+r u kiddin me?,Wibke Komi,study,51,1,0.02864135
+Alone And Forsaken,Hank Williams;Drifting Cowboys,honky-tonk,50,1,0.03342829

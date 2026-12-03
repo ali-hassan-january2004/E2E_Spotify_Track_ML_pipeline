@@ -1,0 +1,16 @@
+{
+  "numeric": [
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "album_name_len",
+    "danceability",
+    "valence",
+    "duration_ms",
+    "has_feat",
+    "vocal_presence",
+    "speechiness",
+    "mood_score",
+    "loudness"
+  ]
+}
