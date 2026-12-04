@@ -16,6 +16,186 @@ from src.predict import load_model               # noqa: E402
 
 st.set_page_config(page_title="Spotify Hit Predictor", page_icon="🎵", layout="wide")
 
+st.markdown("""
+<style>
+:root {
+    --ink: #172033;
+    --muted: #657187;
+    --accent: #18a878;
+    --accent-dark: #087c59;
+    --line: #e6eaf0;
+}
+
+.stApp {
+    background: #f5f7fa;
+    color: var(--ink);
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppViewContainer"] > .main .block-container {
+    max-width: 1280px;
+    padding-top: 2.4rem;
+    padding-bottom: 4rem;
+}
+h1, h2, h3 {
+    color: var(--ink);
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    letter-spacing: -0.035em;
+}
+h1 { font-weight: 800; }
+h2, h3 { font-weight: 700; }
+p, li, label { color: #48566b; }
+[data-testid="stCaptionContainer"] { color: var(--muted); }
+
+section[data-testid="stSidebar"] {
+    background: #111a2b;
+    border-right: 1px solid #202b3e;
+}
+section[data-testid="stSidebar"] * { color: #e6edf7; }
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #9eacc1;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 9px;
+    padding: 0.4rem 0.55rem;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #1d2b40;
+}
+
+[data-testid="stMetric"] {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 5px 18px rgba(23, 32, 51, 0.035);
+}
+[data-testid="stMetricLabel"] p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+[data-testid="stMetricValue"] {
+    color: var(--ink);
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    font-weight: 700;
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #fff;
+    border-color: var(--line) !important;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(23, 32, 51, 0.035);
+}
+div.stButton > button {
+    border-radius: 9px;
+    font-weight: 700;
+    min-height: 2.8rem;
+}
+div.stButton > button[kind="primary"] {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+div.stButton > button[kind="primary"]:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.home-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 2.8rem 3rem;
+    margin-bottom: 1.6rem;
+    border: 1px solid #26384b;
+    border-radius: 22px;
+    background: linear-gradient(118deg, #142238 0%, #183b43 58%, #12634e 100%);
+    color: #fff;
+    box-shadow: 0 18px 45px rgba(20, 42, 57, 0.16);
+}
+.home-hero:after {
+    position: absolute;
+    top: -145px;
+    right: 90px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    box-shadow: 0 0 0 38px rgba(255,255,255,.025), 0 0 0 78px rgba(255,255,255,.02);
+    content: "";
+}
+.hero-copy { position: relative; z-index: 1; max-width: 720px; }
+.hero-eyebrow {
+    margin-bottom: .85rem;
+    color: #75e0b5;
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.hero-title {
+    margin: 0 0 .65rem;
+    color: #fff;
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.08;
+}
+.hero-description {
+    max-width: 610px;
+    margin: 0;
+    color: #c4d2df;
+    font-size: 1.04rem;
+    line-height: 1.7;
+}
+.hero-note {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 185px;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+    color: #d7e6e8;
+    font-size: .82rem;
+    line-height: 1.6;
+}
+.hero-note strong {
+    display: block;
+    margin-bottom: .35rem;
+    color: #fff;
+    font-size: .95rem;
+}
+.section-kicker {
+    margin: .2rem 0 .75rem;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+@media (max-width: 700px) {
+    [data-testid="stAppViewContainer"] > .main .block-container {
+        padding: 1.4rem 1rem 3rem;
+    }
+    .home-hero { align-items: flex-start; padding: 2rem 1.5rem; }
+    .hero-note { display: none; }
+}
+@media (max-width: 1100px) {
+    .home-hero { padding: 2.4rem; }
+    .hero-note { display: none; }
+    [data-testid="stMetricLabel"] p {
+        font-size: 0.74rem;
+        white-space: normal;
+    }
+    [data-testid="stMetricValue"] { font-size: 1.2rem; }
+}
+</style>
+""", unsafe_allow_html=True)
+
 
 @st.cache_resource
 def get_model():
@@ -45,23 +225,44 @@ def show_figure(name, caption=None):
 
 
 meta = get_meta()
+st.sidebar.markdown("### 🎵 Track Intelligence")
+st.sidebar.caption("SPOTIFY HIT PREDICTION")
+st.sidebar.markdown("---")
 page = st.sidebar.radio("Navigate", [
     "Home", "Problem & Solution", "Dataset", "Data Analysis",
     "Model Results", "Predict", "About & Limitations"])
 st.sidebar.markdown("---")
-st.sidebar.caption("Spotify Hit Prediction - ML internship project")
+st.sidebar.caption("An end-to-end machine learning project")
 
 # ------------------------------------------------------------------ Home
 if page == "Home":
-    st.title("🎵 Spotify Hit Predictor")
-    st.write("A machine-learning app that estimates whether a song is likely to become a "
-             "**hit** on Spotify, using its audio characteristics and basic metadata.")
+    st.markdown("""
+    <section class="home-hero">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">Spotify track intelligence</div>
+        <div class="hero-title">A closer look at<br>what makes a hit.</div>
+        <p class="hero-description">
+          Explore the data, review model performance, and estimate a track's hit
+          potential from its audio profile.
+        </p>
+      </div>
+      <div class="hero-note">
+        <strong>Built for exploration</strong>
+        Evidence-led insights from audio features and historical track data.
+      </div>
+    </section>
+    """, unsafe_allow_html=True)
+    st.markdown('<div class="section-kicker">Model at a glance</div>', unsafe_allow_html=True)
     c1, c2, c3 = st.columns(3)
     c1.metric("Final model", meta.get("model_name", "-"))
     tm = meta.get("test_metrics", {})
     c2.metric("Test F1 (hit class)", f"{tm.get('f1', 0):.2f}" if tm else "-")
     c3.metric("Test ROC-AUC", f"{tm.get('roc_auc', 0):.2f}" if tm else "-")
-    st.info("Use **Predict** in the sidebar to try your own track.")
+    st.write("")
+    st.markdown(
+        "Use **Predict** in the sidebar to explore a track, or visit **Model Results** "
+        "to see how the classifier performs."
+    )
 
 # ------------------------------------------------------- Problem & Solution
 elif page == "Problem & Solution":
@@ -131,7 +332,8 @@ elif page == "Model Results":
 
 # ------------------------------------------------------------------ Predict
 elif page == "Predict":
-    st.header("Predict a track's hit potential")
+    st.header("Explore a track")
+    st.write("Enter the track details and audio characteristics to estimate its hit potential.")
     try:
         model = get_model()
     except Exception as e:                       # model missing / version mismatch
@@ -141,26 +343,32 @@ elif page == "Predict":
     genres = meta.get("genres", ["pop"])
     c1, c2, c3 = st.columns(3)
     with c1:
-        track_name = st.text_input("Track name", "My New Song")
-        artists = st.text_input("Artist(s) (separate with ;)", "Artist A")
-        album = st.text_input("Album name", "My Album")
-        genre = st.selectbox("Genre", genres, index=genres.index("pop") if "pop" in genres else 0)
-        explicit = st.checkbox("Explicit lyrics")
-        duration = st.slider("Duration (minutes)", 0.5, 10.0, 3.5, 0.1)
+        with st.container(border=True):
+            st.markdown("#### Track details")
+            track_name = st.text_input("Track name", "My New Song")
+            artists = st.text_input("Artist(s) (separate with ;)", "Artist A")
+            album = st.text_input("Album name", "My Album")
+            genre = st.selectbox("Genre", genres, index=genres.index("pop") if "pop" in genres else 0)
+            explicit = st.checkbox("Explicit lyrics")
+            duration = st.slider("Duration (minutes)", 0.5, 10.0, 3.5, 0.1)
     with c2:
-        danceability = st.slider("Danceability", 0.0, 1.0, 0.65)
-        energy = st.slider("Energy", 0.0, 1.0, 0.70)
-        valence = st.slider("Valence (positivity)", 0.0, 1.0, 0.50)
-        speechiness = st.slider("Speechiness", 0.0, 1.0, 0.06)
-        acousticness = st.slider("Acousticness", 0.0, 1.0, 0.20)
+        with st.container(border=True):
+            st.markdown("#### Sound profile")
+            danceability = st.slider("Danceability", 0.0, 1.0, 0.65)
+            energy = st.slider("Energy", 0.0, 1.0, 0.70)
+            valence = st.slider("Valence (positivity)", 0.0, 1.0, 0.50)
+            speechiness = st.slider("Speechiness", 0.0, 1.0, 0.06)
+            acousticness = st.slider("Acousticness", 0.0, 1.0, 0.20)
     with c3:
-        instrumentalness = st.slider("Instrumentalness", 0.0, 1.0, 0.00)
-        liveness = st.slider("Liveness", 0.0, 1.0, 0.15)
-        loudness = st.slider("Loudness (dB)", -40.0, 5.0, -6.0)
-        tempo = st.slider("Tempo (BPM)", 40.0, 220.0, 120.0)
-        key = st.selectbox("Key (0=C ... 11=B)", list(range(12)), index=0)
-        mode = st.selectbox("Mode (1=major, 0=minor)", [1, 0])
-        time_sig = st.selectbox("Time signature", [3, 4, 5, 6, 7], index=1)
+        with st.container(border=True):
+            st.markdown("#### Rhythm & structure")
+            instrumentalness = st.slider("Instrumentalness", 0.0, 1.0, 0.00)
+            liveness = st.slider("Liveness", 0.0, 1.0, 0.15)
+            loudness = st.slider("Loudness (dB)", -40.0, 5.0, -6.0)
+            tempo = st.slider("Tempo (BPM)", 40.0, 220.0, 120.0)
+            key = st.selectbox("Key (0=C ... 11=B)", list(range(12)), index=0)
+            mode = st.selectbox("Mode (1=major, 0=minor)", [1, 0])
+            time_sig = st.selectbox("Time signature", [3, 4, 5, 6, 7], index=1)
 
     if st.button("Predict", type="primary"):
         row = pd.DataFrame([{
@@ -171,12 +379,16 @@ elif page == "Predict":
             "tempo": tempo, "key": key, "mode": mode, "time_signature": time_sig,
             "explicit": int(explicit), "track_genre": genre}])[C.MODEL_INPUT_COLS]
         prob = float(model.predict_proba(row)[0, 1])
-        st.subheader(f"Hit probability: {prob:.1%}")
-        st.progress(min(max(prob, 0.0), 1.0))
-        if prob >= 0.5:
-            st.success("Likely a HIT: the audio profile resembles tracks that became popular.")
-        else:
-            st.warning("Not likely a hit: the profile is closer to less popular tracks.")
+        st.markdown("---")
+        result, explanation = st.columns([1, 2])
+        with result:
+            st.metric("Estimated hit probability", f"{prob:.1%}")
+            st.progress(min(max(prob, 0.0), 1.0))
+        with explanation:
+            if prob >= 0.5:
+                st.success("Likely a hit - the audio profile resembles tracks that became popular.")
+            else:
+                st.warning("Less likely to be a hit - the profile is closer to less popular tracks.")
 
         st.subheader("How does your track compare?")
         hit = meta.get("hit_profile", {})
