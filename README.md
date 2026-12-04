@@ -18,7 +18,7 @@ Streamlit prediction app.
 - **Final model:** XGBoost, selected using validation F1.
 - **Test-set results:** F1 0.641, precision 0.538, recall 0.791,
   ROC-AUC 0.858, PR-AUC 0.685, and accuracy 0.771.
-- **App deployment:** not deployed; no public URL is available.
+- **App deployment:** live on [Streamlit Community Cloud](https://spotifytrack.streamlit.app/).
 - **Written report/manual:** the `reports/technical_report/` and
   `reports/user_manual/` folders are placeholders; those documents have not
   yet been written.
@@ -179,15 +179,13 @@ threshold. The **Model Results** page reads the generated evaluation reports.
 
 ## Deployment
 
-The app is not currently deployed. For Streamlit Community Cloud:
+The app is deployed on [Streamlit Community Cloud](https://spotifytrack.streamlit.app/).
+Its entry point is `app/app.py` on the `main` branch.
 
-1. Confirm the dataset's source and redistribution terms; do not commit the
-   raw CSV.
-2. Push the code, pinned `requirements.txt`, saved model, metadata, and desired
-   reports to a Git remote.
-3. Select `app/app.py` as the app entry point.
-4. Keep the environment's Python and pinned scikit-learn/XGBoost versions
-   compatible with the versions used to train the saved model.
+To update or recreate the deployment, push the app, pinned `requirements.txt`,
+saved model, metadata, and required reports to the Git remote, then select
+`app/app.py` as the entry point. Keep the Cloud Python runtime compatible with
+the versions used to train the saved model.
 
 ## Limitations
 
@@ -200,5 +198,4 @@ The app is not currently deployed. For Streamlit Community Cloud:
   values fall on different sides of the hit threshold. Group-aware splitting
   keeps each such track in one partition, but the source-data inconsistency
   remains.
-- The original dataset attribution and public app URL are not available in
-  this workspace.
+- The original dataset uploader and source URL were not preserved.
